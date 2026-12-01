@@ -84,6 +84,8 @@ notebooks/
     11_stat_audit_vimd            speaker-level bootstrap, seed variability, ECE/Brier, non-inferiority, Mantel test, speaker sex
     12_robustness_vimd            five-seed objective comparison, temperature scaling, channel perturbations
     14_recompute_vimd             recomputes the paper's numbers from raw predictions
+  demo/
+    15_try_your_voice             record or upload your own voice and get the model's top-5 provinces and region probabilities
 results/
   experiments/                    one JSON report per pipeline notebook
   final/final_report.json         final models (notebook 10)
@@ -107,6 +109,10 @@ All experiments ran on **Google Colab Pro** (mostly an NVIDIA L4, 24 GB). Data, 
 Dependencies: [`requirements.txt`](requirements.txt). Colab provides most of them.
 
 **What can be recomputed.** Notebook 14 recomputes Tables I, II, III and VII from the saved predictions, along with paired differences, the Mantel test, the speaker-sex analysis and the channel contrasts. All match the paper. The per-seed results of Tables IV–VI, the fine-tuning logs and the layer probes come from the JSON reports, because those runs did not save test probabilities.
+
+## Try it on your own voice
+
+Open [`notebooks/demo/15_try_your_voice.ipynb`](notebooks/demo/15_try_your_voice.ipynb) in Colab (GPU), after notebook 10 has produced the trained heads. It can record from the microphone or take uploaded files (wav, mp3, m4a, …), and it prints the top-5 provinces with calibrated probabilities and the probability of each region. An optional cell scores a folder of recordings named by the speaker's home province. Expect much lower accuracy than on ViMD with laptop or phone microphones, and trust region-level output more than the top province.
 
 ## Limitations
 
