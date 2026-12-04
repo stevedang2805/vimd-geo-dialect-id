@@ -11,3 +11,5 @@ matplotlib
 soundfile
 librosa
 pyvi        # Vietnamese word segmentation for the PhoBERT baseline (notebook 02)
+silero-vad  # speech detection in the demo (notebook 15); installed automatically if missing
+demucs>=4.1  # optional vocal separation in the demo (notebook 15)

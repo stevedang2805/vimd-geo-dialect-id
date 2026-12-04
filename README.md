@@ -80,17 +80,19 @@ notebooks/
     08b_frame_models_vimd         frame-level heads, 1,024-d, 12 s (Table VI)
     09_improve_vimd               full-utterance XLS-R + PhoWhisper-large features, fusion, layer probes
     10_final_verify_vimd          final models, confound subsets, paired bootstrap, figures (Table VII)
-  audit/                          statistics and robustness added after peer review
+  audit/                          statistics, robustness and channel-robust retraining added after peer review
     11_stat_audit_vimd            speaker-level bootstrap, seed variability, ECE/Brier, non-inferiority, Mantel test, speaker sex
     12_robustness_vimd            five-seed objective comparison, temperature scaling, channel perturbations
     14_recompute_vimd             recomputes the paper's numbers from raw predictions
+    16_channel_aug_vimd           retrains the fusion head with channel augmentation (B) or spectral normalisation (C)
   demo/
-    15_try_your_voice             record or upload your own voice and get the model's top-5 provinces and region probabilities
+    15_try_your_voice             record or upload audio; VAD, optional vocal separation, windowed prediction, abstention
 results/
   experiments/                    one JSON report per pipeline notebook
   final/final_report.json         final models (notebook 10)
   audit/                          audit_report.json (11), recompute_report.json (14)
   robustness/                     robustness_report.json (12)
+  channel_aug/                    channel_aug_report.json (16), added once notebook 16 has been run
   provinces.csv                   per-province counts and regions
 paper/                            main.tex, figures, paper.pdf
 ```
@@ -103,7 +105,7 @@ All experiments ran on **Google Colab Pro** (mostly an NVIDIA L4, 24 GB). Data, 
 
 1. Accept the dataset terms on Hugging Face and add an `HF_TOKEN` secret in Colab.
 2. Minimum path to the final model: `01 → 02 → 07 → 09 → 10` (notebooks 09 and 10 read the Geo-LS parameters chosen in 07; 04 is the fallback). The other pipeline notebooks reproduce the ablations and negative results.
-3. Audit notebooks: `11`, `12` (needs a GPU for feature re-extraction) and `14` (CPU only) run after `10`.
+3. Audit notebooks: `11`, `12` (needs a GPU for feature re-extraction) and `14` (CPU only) run after `10`. Notebook `16` runs after `12`: it reuses the perturbed test features from 12 and re-extracts features for an augmented and a spectrally normalised copy of the training set (a few GPU hours; it resumes from saved chunks after a disconnect).
 4. Feature extraction takes 15–75 minutes per backbone. Each head trains in under a minute from cached features.
 
 Dependencies: [`requirements.txt`](requirements.txt). Colab provides most of them.
@@ -112,12 +114,22 @@ Dependencies: [`requirements.txt`](requirements.txt). Colab provides most of the
 
 ## Try it on your own voice
 
-Open [`notebooks/demo/15_try_your_voice.ipynb`](notebooks/demo/15_try_your_voice.ipynb) in Colab (GPU), after notebook 10 has produced the trained heads. It can record from the microphone or take uploaded files (wav, mp3, m4a, …), and it prints the top-5 provinces with calibrated probabilities and the probability of each region. An optional cell scores a folder of recordings named by the speaker's home province. Expect much lower accuracy than on ViMD with laptop or phone microphones, and trust region-level output more than the top province.
+Open [`notebooks/demo/15_try_your_voice.ipynb`](notebooks/demo/15_try_your_voice.ipynb) in Colab (GPU), after notebook 10 has produced the trained heads. It records from the microphone, with the browser's noise suppression, echo cancellation and automatic gain switched off, or takes uploaded files (wav, mp3, m4a, mp4, …). The inference pipeline:
+
+1. Optional vocal separation with Demucs, for TV or social-media clips with background music.
+2. Speech detection with Silero VAD.
+3. Overlapping 12 s windows over the detected speech, each scored by the fusion head.
+4. Averaging over the most confident half of the windows.
+5. An explicit "not confident enough" answer when the top province or region probability falls below a threshold.
+
+It prints a per-window timeline, a recording-quality check (speech duration, estimated SNR, clipping), and the old single-pass prediction for comparison. If notebook 16 has been run, it also compares the `clean`, `aug` and `ltasnorm` heads. An optional cell scores a folder of recordings named by the speaker's home province. Another optional cell measures the new pipeline against the old one on a ViMD test sample.
+
+Expect much lower accuracy than on ViMD with laptop or phone microphones, and trust region-level output more than the top province.
 
 ## Limitations
 
 - **Labels.** Labels denote the broadcasting province. Accent and broadcaster-specific recording conditions cannot be fully separated on ViMD.
-- **Robustness.** The system is sensitive to spectral equalisation, noise and telephone-band audio. It has not been tested on independently recorded speech from speakers of known origin.
+- **Robustness.** The system is sensitive to spectral equalisation, noise and telephone-band audio. It has not been tested on independently recorded speech from speakers of known origin. Notebook 16 retrains the head with channel augmentation and with spectral normalisation; its results are not part of the paper.
 - **Test-set reuse.** The test set was evaluated after each experimental stage, and the main system was chosen after test results were known, so test accuracies may be optimistic.
 - **Possible pretraining overlap.** Overlap between the encoders' pretraining data and ViMD cannot be checked.
 - **Boundaries and geography.** Labels follow the 63-province boundaries in force before the 2025 merger, and distances use the hand-entered coordinates of the provincial capitals.
