@@ -1,0 +1,408 @@
+{
+ "config": {
+  "geols": [
+   0.3,
+   200.0
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "aug_seed": 1234,
+  "max_sec": 60.0,
+  "c_test_conds": [
+   "telephone",
+   "noise20",
+   "ltas_swap"
+  ]
+ },
+ "parity": {
+  "train_clean_cos_B": 0.99999,
+  "train_clean_cos_C": 1.0,
+  "test_ltasnorm_vs_nb12_cos_B": 0.99999
+ },
+ "clean_model": {
+  "clean": {
+   "acc": 0.6387,
+   "macro_f1": 0.6311,
+   "top5": 0.8633,
+   "region_acc": 0.9437,
+   "mean_err_km": 79.7
+  },
+  "ltas_own": {
+   "acc": 0.5602,
+   "macro_f1": 0.5478,
+   "top5": 0.8248,
+   "region_acc": 0.921,
+   "mean_err_km": 95.4
+  },
+  "ltas_norm": {
+   "acc": 0.4788,
+   "macro_f1": 0.4638,
+   "top5": 0.7754,
+   "region_acc": 0.9003,
+   "mean_err_km": 114.0
+  },
+  "ltas_swap": {
+   "acc": 0.4674,
+   "macro_f1": 0.4542,
+   "top5": 0.7517,
+   "region_acc": 0.8949,
+   "mean_err_km": 118.1
+  },
+  "telephone": {
+   "acc": 0.1589,
+   "macro_f1": 0.1255,
+   "top5": 0.4566,
+   "region_acc": 0.7799,
+   "mean_err_km": 228.1
+  },
+  "noise20": {
+   "acc": 0.3129,
+   "macro_f1": 0.3121,
+   "top5": 0.6831,
+   "region_acc": 0.8455,
+   "mean_err_km": 154.9
+  }
+ },
+ "total_minutes_last_run": 212.0,
+ "aug": {
+  "train_logs": [
+   {
+    "seed": 0,
+    "epochs_run": 32,
+    "best_valid": [
+     0.6307,
+     0.481
+    ],
+    "minutes": 0.3
+   },
+   {
+    "seed": 1,
+    "epochs_run": 30,
+    "best_valid": [
+     0.6423,
+     0.4905
+    ],
+    "minutes": 0.3
+   },
+   {
+    "seed": 2,
+    "epochs_run": 31,
+    "best_valid": [
+     0.637,
+     0.4847
+    ],
+    "minutes": 0.3
+   }
+  ],
+  "temperature": 0.5351,
+  "ece_test_clean_after_T": 0.0177,
+  "ltas_norm_at_inference": false,
+  "test": {
+   "clean": {
+    "acc": 0.612,
+    "macro_f1": 0.6077,
+    "top5": 0.85,
+    "region_acc": 0.9413,
+    "mean_err_km": 82.4,
+    "held_out": "-",
+    "acc_clean_model": 0.6387,
+    "acc_diff_vs_clean_model": -0.0267,
+    "acc_diff_ci_spk": [
+     -0.0432,
+     -0.0093
+    ],
+    "region_diff_vs_clean_model": -0.0025,
+    "region_diff_ci_spk": [
+     -0.0109,
+     0.0064
+    ],
+    "km_diff_vs_clean_model": 2.7
+   },
+   "ltas_own": {
+    "acc": 0.5686,
+    "macro_f1": 0.559,
+    "top5": 0.8411,
+    "region_acc": 0.9279,
+    "mean_err_km": 94.9,
+    "held_out": "cùng họ (đổi màu phổ)",
+    "acc_clean_model": 0.5602,
+    "acc_diff_vs_clean_model": 0.0084,
+    "acc_diff_ci_spk": [
+     -0.0092,
+     0.027
+    ],
+    "region_diff_vs_clean_model": 0.0069,
+    "region_diff_ci_spk": [
+     -0.0024,
+     0.0168
+    ],
+    "km_diff_vs_clean_model": -0.6
+   },
+   "ltas_norm": {
+    "acc": 0.5133,
+    "macro_f1": 0.5011,
+    "top5": 0.8011,
+    "region_acc": 0.9176,
+    "mean_err_km": 105.1,
+    "held_out": "cùng họ (đổi màu phổ)",
+    "acc_clean_model": 0.4788,
+    "acc_diff_vs_clean_model": 0.0346,
+    "acc_diff_ci_spk": [
+     0.0162,
+     0.0526
+    ],
+    "region_diff_vs_clean_model": 0.0173,
+    "region_diff_ci_spk": [
+     0.0062,
+     0.029
+    ],
+    "km_diff_vs_clean_model": -8.9
+   },
+   "ltas_swap": {
+    "acc": 0.5025,
+    "macro_f1": 0.4912,
+    "top5": 0.7912,
+    "region_acc": 0.9171,
+    "mean_err_km": 107.7,
+    "held_out": "cùng họ (đổi màu phổ)",
+    "acc_clean_model": 0.4674,
+    "acc_diff_vs_clean_model": 0.035,
+    "acc_diff_ci_spk": [
+     0.0173,
+     0.0532
+    ],
+    "region_diff_vs_clean_model": 0.0222,
+    "region_diff_ci_spk": [
+     0.0117,
+     0.0336
+    ],
+    "km_diff_vs_clean_model": -10.4
+   },
+   "telephone": {
+    "acc": 0.3169,
+    "macro_f1": 0.2985,
+    "top5": 0.653,
+    "region_acc": 0.8677,
+    "mean_err_km": 171.8,
+    "held_out": "chưa thấy (μ-law, 8 kHz, dải 300–3400 Hz)",
+    "acc_clean_model": 0.1589,
+    "acc_diff_vs_clean_model": 0.1579,
+    "acc_diff_ci_spk": [
+     0.1322,
+     0.1824
+    ],
+    "region_diff_vs_clean_model": 0.0879,
+    "region_diff_ci_spk": [
+     0.067,
+     0.1089
+    ],
+    "km_diff_vs_clean_model": -56.3
+   },
+   "noise20": {
+    "acc": 0.4896,
+    "macro_f1": 0.4893,
+    "top5": 0.7996,
+    "region_acc": 0.9176,
+    "mean_err_km": 109.9,
+    "held_out": "chưa thấy (nhiễu trắng)",
+    "acc_clean_model": 0.3129,
+    "acc_diff_vs_clean_model": 0.1767,
+    "acc_diff_ci_spk": [
+     0.1483,
+     0.2022
+    ],
+    "region_diff_vs_clean_model": 0.0721,
+    "region_diff_ci_spk": [
+     0.054,
+     0.0903
+    ],
+    "km_diff_vs_clean_model": -44.9
+   }
+  },
+  "aug_ops": {
+   "n": 15023,
+   "op_rate": {
+    "babble": 0.2985,
+    "bandlimit": 0.2961,
+    "colored_noise": 0.2996,
+    "eq": 0.8346,
+    "mp3": 0.3028,
+    "reverb": 0.3033
+   },
+   "mean_ops_per_utt": 2.3348
+  }
+ },
+ "ltasnorm": {
+  "train_logs": [
+   {
+    "seed": 0,
+    "epochs_run": 34,
+    "best_valid": [
+     0.607
+    ],
+    "minutes": 0.2
+   },
+   {
+    "seed": 1,
+    "epochs_run": 47,
+    "best_valid": [
+     0.6128
+    ],
+    "minutes": 0.2
+   },
+   {
+    "seed": 2,
+    "epochs_run": 28,
+    "best_valid": [
+     0.5985
+    ],
+    "minutes": 0.1
+   }
+  ],
+  "temperature": 0.5083,
+  "ece_test_clean_after_T": 0.0266,
+  "ltas_norm_at_inference": true,
+  "test": {
+   "clean": {
+    "acc": 0.5962,
+    "macro_f1": 0.5881,
+    "top5": 0.8421,
+    "region_acc": 0.9403,
+    "mean_err_km": 86.0,
+    "held_out": "-",
+    "acc_clean_model": 0.6387,
+    "acc_diff_vs_clean_model": -0.0424,
+    "acc_diff_ci_spk": [
+     -0.0623,
+     -0.0211
+    ],
+    "region_diff_vs_clean_model": -0.0035,
+    "region_diff_ci_spk": [
+     -0.0128,
+     0.006
+    ],
+    "km_diff_vs_clean_model": 6.3
+   },
+   "telephone": {
+    "acc": 0.2122,
+    "macro_f1": 0.1889,
+    "top5": 0.5494,
+    "region_acc": 0.8435,
+    "mean_err_km": 184.3,
+    "held_out": "chưa thấy (μ-law, 8 kHz, dải 300–3400 Hz)",
+    "acc_clean_model": 0.1589,
+    "acc_diff_vs_clean_model": 0.0533,
+    "acc_diff_ci_spk": [
+     0.0302,
+     0.0776
+    ],
+    "region_diff_vs_clean_model": 0.0637,
+    "region_diff_ci_spk": [
+     0.0409,
+     0.0877
+    ],
+    "km_diff_vs_clean_model": -43.8
+   },
+   "noise20": {
+    "acc": 0.345,
+    "macro_f1": 0.3548,
+    "top5": 0.7221,
+    "region_acc": 0.8539,
+    "mean_err_km": 152.5,
+    "held_out": "chưa thấy (nhiễu trắng)",
+    "acc_clean_model": 0.3129,
+    "acc_diff_vs_clean_model": 0.0321,
+    "acc_diff_ci_spk": [
+     0.0049,
+     0.0575
+    ],
+    "region_diff_vs_clean_model": 0.0084,
+    "region_diff_ci_spk": [
+     -0.0083,
+     0.0252
+    ],
+    "km_diff_vs_clean_model": -2.3
+   },
+   "ltas_swap": {
+    "acc": 0.5814,
+    "macro_f1": 0.5716,
+    "top5": 0.8361,
+    "region_acc": 0.9358,
+    "mean_err_km": 88.5,
+    "held_out": "cùng họ (đổi màu phổ)",
+    "acc_clean_model": 0.4674,
+    "acc_diff_vs_clean_model": 0.114,
+    "acc_diff_ci_spk": [
+     0.091,
+     0.1354
+    ],
+    "region_diff_vs_clean_model": 0.041,
+    "region_diff_ci_spk": [
+     0.0283,
+     0.0536
+    ],
+    "km_diff_vs_clean_model": -29.6
+   }
+  },
+  "aug_ops": null
+ },
+ "summary_acc": [
+  {
+   "condition": "clean",
+   "held_out": "-",
+   "clean_model": 0.6387,
+   "aug": 0.612,
+   "aug_region": 0.9413,
+   "ltasnorm": 0.5962,
+   "ltasnorm_region": 0.9403
+  },
+  {
+   "condition": "ltas_own",
+   "held_out": "cùng họ (đổi màu phổ)",
+   "clean_model": 0.5602,
+   "aug": 0.5686,
+   "aug_region": 0.9279,
+   "ltasnorm": NaN,
+   "ltasnorm_region": NaN
+  },
+  {
+   "condition": "ltas_norm",
+   "held_out": "cùng họ (đổi màu phổ)",
+   "clean_model": 0.4788,
+   "aug": 0.5133,
+   "aug_region": 0.9176,
+   "ltasnorm": NaN,
+   "ltasnorm_region": NaN
+  },
+  {
+   "condition": "ltas_swap",
+   "held_out": "cùng họ (đổi màu phổ)",
+   "clean_model": 0.4674,
+   "aug": 0.5025,
+   "aug_region": 0.9171,
+   "ltasnorm": 0.5814,
+   "ltasnorm_region": 0.9358
+  },
+  {
+   "condition": "telephone",
+   "held_out": "chưa thấy (μ-law, 8 kHz, dải 300–3400 Hz)",
+   "clean_model": 0.1589,
+   "aug": 0.3169,
+   "aug_region": 0.8677,
+   "ltasnorm": 0.2122,
+   "ltasnorm_region": 0.8435
+  },
+  {
+   "condition": "noise20",
+   "held_out": "chưa thấy (nhiễu trắng)",
+   "clean_model": 0.3129,
+   "aug": 0.4896,
+   "aug_region": 0.9176,
+   "ltasnorm": 0.345,
+   "ltasnorm_region": 0.8539
+  }
+ ]
+}
