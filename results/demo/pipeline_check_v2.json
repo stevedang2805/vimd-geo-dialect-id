@@ -1,0 +1,218 @@
+{
+ "models": [
+  "clean",
+  "aug"
+ ],
+ "configs": {
+  "whole_raw": {
+   "infer": "whole",
+   "use_vad": false,
+   "keep_frac": 1.0
+  },
+  "whole_vad": {
+   "infer": "whole",
+   "use_vad": true,
+   "keep_frac": 1.0
+  },
+  "win_raw_all": {
+   "infer": "window",
+   "use_vad": false,
+   "keep_frac": 1.0
+  },
+  "win_raw_half": {
+   "infer": "window",
+   "use_vad": false,
+   "keep_frac": 0.5
+  },
+  "win_vad_all": {
+   "infer": "window",
+   "use_vad": true,
+   "keep_frac": 1.0
+  },
+  "win_vad_half": {
+   "infer": "window",
+   "use_vad": true,
+   "keep_frac": 0.5
+  }
+ },
+ "rule": "cao nhất theo accuracy valid trung bình; phải hơn whole_raw >= 1 điểm",
+ "valid_mean_acc": {
+  "whole_raw": 0.6499999999999999,
+  "whole_vad": 0.62835,
+  "win_raw_all": 0.63165,
+  "win_raw_half": 0.6299999999999999,
+  "win_vad_all": 0.6267,
+  "win_vad_half": 0.6299999999999999
+ },
+ "chosen": "whole_raw",
+ "valid": {
+  "split": "valid",
+  "n": 300,
+  "minutes": 12.6,
+  "results": {
+   "whole_raw|clean": {
+    "acc": 0.6567,
+    "region": 0.92,
+    "diff_vs_whole_raw": 0.0,
+    "diff_ci_spk": [
+     0.0,
+     0.0
+    ],
+    "answered_rate": 0.89,
+    "acc_on_answered": 0.7191
+   },
+   "whole_vad|clean": {
+    "acc": 0.64,
+    "region": 0.9233,
+    "diff_vs_whole_raw": -0.0167,
+    "diff_ci_spk": [
+     -0.0435,
+     0.0101
+    ],
+    "answered_rate": 0.9133,
+    "acc_on_answered": 0.6788
+   },
+   "win_raw_all|clean": {
+    "acc": 0.6533,
+    "region": 0.92,
+    "diff_vs_whole_raw": -0.0033,
+    "diff_ci_spk": [
+     -0.0333,
+     0.0268
+    ],
+    "answered_rate": 0.8433,
+    "acc_on_answered": 0.7391
+   },
+   "win_raw_half|clean": {
+    "acc": 0.6567,
+    "region": 0.9233,
+    "diff_vs_whole_raw": 0.0,
+    "diff_ci_spk": [
+     -0.0264,
+     0.0268
+    ],
+    "answered_rate": 0.92,
+    "acc_on_answered": 0.6993
+   },
+   "win_vad_all|clean": {
+    "acc": 0.6467,
+    "region": 0.93,
+    "diff_vs_whole_raw": -0.01,
+    "diff_ci_spk": [
+     -0.0452,
+     0.0292
+    ],
+    "answered_rate": 0.9033,
+    "acc_on_answered": 0.679
+   },
+   "win_vad_half|clean": {
+    "acc": 0.6567,
+    "region": 0.9267,
+    "diff_vs_whole_raw": 0.0,
+    "diff_ci_spk": [
+     -0.0339,
+     0.037
+    ],
+    "answered_rate": 0.9333,
+    "acc_on_answered": 0.675
+   },
+   "whole_raw|aug": {
+    "acc": 0.6433,
+    "region": 0.9333,
+    "diff_vs_whole_raw": 0.0,
+    "diff_ci_spk": [
+     0.0,
+     0.0
+    ],
+    "answered_rate": 0.8533,
+    "acc_on_answered": 0.7148
+   },
+   "whole_vad|aug": {
+    "acc": 0.6167,
+    "region": 0.9033,
+    "diff_vs_whole_raw": -0.0267,
+    "diff_ci_spk": [
+     -0.0537,
+     0.0
+    ],
+    "answered_rate": 0.85,
+    "acc_on_answered": 0.6863
+   },
+   "win_raw_all|aug": {
+    "acc": 0.61,
+    "region": 0.9233,
+    "diff_vs_whole_raw": -0.0333,
+    "diff_ci_spk": [
+     -0.0582,
+     -0.01
+    ],
+    "answered_rate": 0.7967,
+    "acc_on_answered": 0.6987
+   },
+   "win_raw_half|aug": {
+    "acc": 0.6033,
+    "region": 0.9167,
+    "diff_vs_whole_raw": -0.04,
+    "diff_ci_spk": [
+     -0.0678,
+     -0.0162
+    ],
+    "answered_rate": 0.87,
+    "acc_on_answered": 0.6628
+   },
+   "win_vad_all|aug": {
+    "acc": 0.6067,
+    "region": 0.9133,
+    "diff_vs_whole_raw": -0.0367,
+    "diff_ci_spk": [
+     -0.0754,
+     0.0
+    ],
+    "answered_rate": 0.7933,
+    "acc_on_answered": 0.7017
+   },
+   "win_vad_half|aug": {
+    "acc": 0.6033,
+    "region": 0.9167,
+    "diff_vs_whole_raw": -0.04,
+    "diff_ci_spk": [
+     -0.0772,
+     -0.0034
+    ],
+    "answered_rate": 0.8533,
+    "acc_on_answered": 0.6641
+   }
+  }
+ },
+ "test": {
+  "split": "test",
+  "n": 300,
+  "minutes": 4.3,
+  "results": {
+   "whole_raw|clean": {
+    "acc": 0.6633,
+    "region": 0.95,
+    "diff_vs_whole_raw": 0.0,
+    "diff_ci_spk": [
+     0.0,
+     0.0
+    ],
+    "answered_rate": 0.9067,
+    "acc_on_answered": 0.7059
+   },
+   "whole_raw|aug": {
+    "acc": 0.6567,
+    "region": 0.9433,
+    "diff_vs_whole_raw": 0.0,
+    "diff_ci_spk": [
+     0.0,
+     0.0
+    ],
+    "answered_rate": 0.87,
+    "acc_on_answered": 0.7203
+   }
+  }
+ },
+ "abstain_prov": 0.3,
+ "use_demucs": false
+}

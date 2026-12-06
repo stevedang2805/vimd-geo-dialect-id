@@ -126,7 +126,12 @@ Open [`notebooks/demo/15_try_your_voice.ipynb`](notebooks/demo/15_try_your_voice
 - **Optional extras.** Demucs vocal separation for clips with background music, a per-window timeline for long clips, and a "not confident enough" answer below a probability threshold.
 - **Other heads.** All available heads are compared on the same input.
 
-On 300 ViMD test utterances, an earlier version that cut the audio with VAD and averaged the most confident half of 12 s windows lost 4.7 accuracy points (speaker-level CI 2.3 to 7.6) against whole-utterance embedding. Section 5 of the notebook therefore compares six variants on the validation set, chooses one with a fixed rule, and reports it once on the test set.
+On 300 ViMD test utterances, an earlier version that cut the audio with VAD and averaged the most confident half of 12 s windows lost 4.7 accuracy points (speaker-level CI 2.3 to 7.6) against whole-utterance embedding. Section 5 of the notebook therefore compares six variants on 300 validation utterances and chooses one with a fixed rule ([`results/demo/pipeline_check_v2.json`](results/demo/pipeline_check_v2.json)).
+
+- Whole-recording embedding without VAD scored best: 65.0% mean accuracy over the clean and augmented heads, against 62.7–63.2% for the VAD and windowed variants. It is the default.
+- For the augmented head, windowing costs 3.3–4.0 points.
+- On 300 test utterances, the default reaches 66.3% (clean head) and 65.7% (augmented head).
+- With the 0.30 confidence threshold, the model answers 87–91% of the utterances, with 71–72% accuracy on those.
 
 Expect much lower accuracy than on ViMD with laptop or phone microphones, and trust region-level output more than the top province.
 
