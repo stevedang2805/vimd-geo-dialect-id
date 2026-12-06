@@ -98,7 +98,7 @@ results/
   audit/                          audit_report.json (11), recompute_report.json (14)
   robustness/                     robustness_report.json (12)
   channel_aug/                    channel_aug_report.json (16)
-  encoder3/                       encoder3_report.json (17), added once notebook 17 has been run
+  encoder3/                       encoder3_report.json, test_probs.npz (17)
   provinces.csv                   per-province counts and regions
 paper/                            main.tex, figures, paper.pdf
 ```
