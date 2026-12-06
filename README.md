@@ -41,6 +41,10 @@ The best fine-tuned baseline published with ViMD reports 0.411 macro-F1 under a 
   - Equalising each utterance's long-term spectrum lowers accuracy from 64% to 47%.
   - Applying the true province's average spectrum instead keeps 56.5%. The 9.4-point difference (paired CI 7.7–11.0) measures reliance on province-conditioned spectral information. That information mixes channel, voice and dialect.
   - 20 dB white noise lowers accuracy to ~30%, and telephone-band audio to ~16%.
+- **Channel-robust retraining (notebook 16).** Only the head is retrained, each variant in one pre-specified configuration.
+  - Training on clean audio plus one augmented copy (random EQ, reverb, babble/coloured noise, band-limiting, MP3) raises accuracy under 20 dB white noise from 31.3% to 49.0% and under telephone-band audio from 15.9% to 31.7%. Neither perturbation type is used in training. Clean accuracy drops from 63.9% to 61.2% (−2.7 points, CI −4.3 to −0.9).
+  - A head trained and tested on spectrally equalised audio reaches 59.6%, against 47.9% for the original head on the same audio. Most of the drop under equalisation is a train–test mismatch. Province-average spectral colour accounts for about 4 points once the head is trained without it.
+  - All perturbations are synthetic; no model has been tested on independently recorded speech.
 - **Negative results.** In the configurations tried, full fine-tuning (under-trained after 6 epochs), LP-FT and CNN or Transformer frame-level heads did not beat frozen features with mean pooling. The training set has about 240 utterances per province.
 - **Calibration.** Raw ensembles are under-confident (ECE ≈ 0.33). Temperature scaling on validation reduces ECE to 0.03–0.05.
 
@@ -84,15 +88,15 @@ notebooks/
     11_stat_audit_vimd            speaker-level bootstrap, seed variability, ECE/Brier, non-inferiority, Mantel test, speaker sex
     12_robustness_vimd            five-seed objective comparison, temperature scaling, channel perturbations
     14_recompute_vimd             recomputes the paper's numbers from raw predictions
-    16_channel_aug_vimd           retrains the fusion head with channel augmentation (B) or spectral normalisation (C)
+    16_channel_aug_vimd           retrains the fusion head with channel augmentation (`aug`) or spectral normalisation (`ltasnorm`)
   demo/
-    15_try_your_voice             record or upload audio; VAD, optional vocal separation, windowed prediction, abstention
+    15_try_your_voice             record or upload audio and get top-5 provinces, region probabilities and a quality check
 results/
   experiments/                    one JSON report per pipeline notebook
   final/final_report.json         final models (notebook 10)
   audit/                          audit_report.json (11), recompute_report.json (14)
   robustness/                     robustness_report.json (12)
-  channel_aug/                    channel_aug_report.json (16), added once notebook 16 has been run
+  channel_aug/                    channel_aug_report.json (16)
   provinces.csv                   per-province counts and regions
 paper/                            main.tex, figures, paper.pdf
 ```
@@ -114,22 +118,22 @@ Dependencies: [`requirements.txt`](requirements.txt). Colab provides most of the
 
 ## Try it on your own voice
 
-Open [`notebooks/demo/15_try_your_voice.ipynb`](notebooks/demo/15_try_your_voice.ipynb) in Colab (GPU), after notebook 10 has produced the trained heads. It records from the microphone, with the browser's noise suppression, echo cancellation and automatic gain switched off, or takes uploaded files (wav, mp3, m4a, mp4, …). The inference pipeline:
+Open [`notebooks/demo/15_try_your_voice.ipynb`](notebooks/demo/15_try_your_voice.ipynb) in Colab (GPU), after notebook 10 has produced the trained heads. It records from the microphone or takes uploaded files (wav, mp3, m4a, mp4, …). When recording, the browser's noise suppression, echo cancellation and automatic gain are switched off.
 
-1. Optional vocal separation with Demucs, for TV or social-media clips with background music.
-2. Speech detection with Silero VAD.
-3. Overlapping 12 s windows over the detected speech, each scored by the fusion head.
-4. Averaging over the most confident half of the windows.
-5. An explicit "not confident enough" answer when the top province or region probability falls below a threshold.
+- **Model.** The default is the channel-augmented head from notebook 16 (`aug`). It falls back to the clean head if notebook 16 has not been run.
+- **Prediction.** The whole recording is embedded exactly as during training.
+- **Recording-quality check.** Speech duration (Silero VAD), estimated SNR and clipping.
+- **Optional extras.** Demucs vocal separation for clips with background music, a per-window timeline for long clips, and a "not confident enough" answer below a probability threshold.
+- **Other heads.** All available heads are compared on the same input.
 
-It prints a per-window timeline, a recording-quality check (speech duration, estimated SNR, clipping), and the old single-pass prediction for comparison. If notebook 16 has been run, it also compares the `clean`, `aug` and `ltasnorm` heads. An optional cell scores a folder of recordings named by the speaker's home province. Another optional cell measures the new pipeline against the old one on a ViMD test sample.
+On 300 ViMD test utterances, an earlier version that cut the audio with VAD and averaged the most confident half of 12 s windows lost 4.7 accuracy points (speaker-level CI 2.3 to 7.6) against whole-utterance embedding. Section 5 of the notebook therefore compares six variants on the validation set, chooses one with a fixed rule, and reports it once on the test set.
 
 Expect much lower accuracy than on ViMD with laptop or phone microphones, and trust region-level output more than the top province.
 
 ## Limitations
 
 - **Labels.** Labels denote the broadcasting province. Accent and broadcaster-specific recording conditions cannot be fully separated on ViMD.
-- **Robustness.** The system is sensitive to spectral equalisation, noise and telephone-band audio. It has not been tested on independently recorded speech from speakers of known origin. Notebook 16 retrains the head with channel augmentation and with spectral normalisation; its results are not part of the paper.
+- **Robustness.** The system is sensitive to spectral equalisation, noise and telephone-band audio. It has not been tested on independently recorded speech from speakers of known origin. Notebook 16 retrains the head with channel augmentation and with spectral normalisation (Table IX of the paper); these gains are measured on synthetic perturbations only.
 - **Test-set reuse.** The test set was evaluated after each experimental stage, and the main system was chosen after test results were known, so test accuracies may be optimistic.
 - **Possible pretraining overlap.** Overlap between the encoders' pretraining data and ViMD cannot be checked.
 - **Boundaries and geography.** Labels follow the 63-province boundaries in force before the 2025 merger, and distances use the hand-entered coordinates of the provincial capitals.

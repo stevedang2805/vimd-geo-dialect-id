@@ -1,0 +1,10 @@
+{
+ "n": 300,
+ "minutes": 11.9,
+ "old_clean_acc": 0.6633,
+ "old_clean_region": 0.95,
+ "settings": {"USE_VAD": true, "USE_DEMUCS": false, "WIN_SEC": 12.0, "HOP_SEC": 6.0, "KEEP_FRAC": 0.5, "ABSTAIN_PROV": 0.3},
+ "new_clean": {"acc": 0.6167, "region": 0.9333, "acc_diff_vs_old_clean": -0.0467, "acc_diff_ci_spk": [-0.0757, -0.023], "answered_rate": 0.85, "acc_on_answered": 0.6588},
+ "new_aug": {"acc": 0.5933, "region": 0.93, "acc_diff_vs_old_clean": -0.07, "acc_diff_ci_spk": [-0.1146, -0.0304], "answered_rate": 0.79, "acc_on_answered": 0.6667},
+ "new_ltasnorm": {"acc": 0.61, "region": 0.94, "acc_diff_vs_old_clean": -0.0533, "acc_diff_ci_spk": [-0.1003, -0.0067], "answered_rate": 0.8367, "acc_on_answered": 0.6614}
+}
