@@ -90,6 +90,7 @@ notebooks/
     14_recompute_vimd             recomputes the paper's numbers from raw predictions
     16_channel_aug_vimd           retrains the fusion head with channel augmentation (`aug`) or spectral normalisation (`ltasnorm`)
     17_encoder3_vimd              adds a third frozen encoder (w2v-BERT 2.0) and ensembles; selection on validation, one test run
+    18_lora_phowhisper_vimd       LoRA on the upper PhoWhisper layers, started from the trained fusion head; validation-only pilot with a stopping gate
   demo/
     15_try_your_voice             record or upload audio and get top-5 provinces, region probabilities and a quality check
 results/
