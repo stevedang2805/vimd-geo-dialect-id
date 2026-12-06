@@ -89,6 +89,7 @@ notebooks/
     12_robustness_vimd            five-seed objective comparison, temperature scaling, channel perturbations
     14_recompute_vimd             recomputes the paper's numbers from raw predictions
     16_channel_aug_vimd           retrains the fusion head with channel augmentation (`aug`) or spectral normalisation (`ltasnorm`)
+    17_encoder3_vimd              adds a third frozen encoder (w2v-BERT 2.0) and ensembles; selection on validation, one test run
   demo/
     15_try_your_voice             record or upload audio and get top-5 provinces, region probabilities and a quality check
 results/
@@ -97,6 +98,7 @@ results/
   audit/                          audit_report.json (11), recompute_report.json (14)
   robustness/                     robustness_report.json (12)
   channel_aug/                    channel_aug_report.json (16)
+  encoder3/                       encoder3_report.json (17), added once notebook 17 has been run
   provinces.csv                   per-province counts and regions
 paper/                            main.tex, figures, paper.pdf
 ```
