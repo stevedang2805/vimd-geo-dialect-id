@@ -124,7 +124,7 @@ Dependencies: [`requirements.txt`](requirements.txt). Colab provides most of the
 Open [`notebooks/demo/15_try_your_voice.ipynb`](notebooks/demo/15_try_your_voice.ipynb) in Colab (GPU), after notebook 10 has produced the trained heads. It records from the microphone or takes uploaded files (wav, mp3, m4a, mp4, …). When recording, the browser's noise suppression, echo cancellation and automatic gain are switched off.
 
 - **Model.** The default is the channel-augmented head from notebook 16 (`aug`). It falls back to the clean head if notebook 16 has not been run.
-- **Prediction.** The whole recording is embedded exactly as during training.
+- **Prediction (`INFER = "auto"`, default).** Speech is split into 2 s chunks, ECAPA speaker embeddings (SpeechBrain) are clustered into speakers, and each speaker's speech is embedded as a whole, exactly as during training. With one speaker the whole recording is used, which is the configuration selected on validation. With several speakers the notebook prints a prediction and an audio player per speaker, and reports the speaker with the most speech as the main result. Section 6 chooses the clustering threshold on validation using single-speaker and synthetic two-speaker clips. `INFER = "whole"` and `"window"` remain available.
 - **Recording-quality check.** Speech duration (Silero VAD), estimated SNR and clipping.
 - **Optional extras.** Demucs vocal separation for clips with background music, a per-window timeline for long clips, and a "not confident enough" answer below a probability threshold.
 - **Other heads.** All available heads are compared on the same input.
